@@ -1,0 +1,16 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "img"
+public_folder: "/img"
+
+collections:
+  - name: "paginas"
+    label: "Páginas"
+    files:
+      - name: "index"
+        label: "Inicio"
+        file: "index.html"
+        fields:
+          - { label: "Título", name: "title", widget: "string" }
