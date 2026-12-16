@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html class="light" lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Trono | Agrupación Portapasos</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: { extend: {
+                    "colors": {
+                        "surface":"#f9f9f9","on-surface":"#1a1c1c","on-surface-variant":"#444748",
+                        "surface-container-low":"#f3f3f3","surface-container-lowest":"#ffffff",
+                        "primary":"#1e1e1e","on-primary":"#ffffff","primary-container":"#333333",
+                        "secondary":"#006398","on-secondary":"#ffffff","secondary-container":"#80c5ff",
+                        "on-secondary-container":"#00517d","secondary-fixed":"#cde5ff",
+                        "primary-fixed-dim":"#c8c6c6","outline":"#747878","outline-variant":"#c4c7c7",
+                        "error":"#ba1a1a"
+                    },
+                    "borderRadius": {"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},
+                    "spacing": {"container-max":"1200px","margin-desktop":"40px","gutter":"24px"},
+                    "fontFamily": {"body-lg":["Montserrat"],"label-caps":["Montserrat"],"headline-md":["Playfair Display"],"headline-lg":["Playfair Display"],"title-lg":["Montserrat"],"display-lg":["Playfair Display"],"body-md":["Montserrat"]},
+                    "fontSize": {
+                        "body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],
+                        "label-caps":["12px",{"lineHeight":"16px","letterSpacing":"0.1em","fontWeight":"700"}],
+                        "headline-md":["24px",{"lineHeight":"32px","fontWeight":"600"}],
+                        "headline-lg":["32px",{"lineHeight":"40px","fontWeight":"700"}],
+                        "title-lg":["20px",{"lineHeight":"28px","letterSpacing":"0.01em","fontWeight":"600"}],
+                        "display-lg":["48px",{"lineHeight":"56px","letterSpacing":"-0.02em","fontWeight":"700"}],
+                        "body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}]
+                    }
+                }},
+        }
+    </script>
+
+    <!-- CSS propio de Trono -->
+    <link rel="stylesheet" href="css/trono.css">
+</head>
+
+<body class="bg-surface text-on-surface font-body-lg antialiased">
+
+<!-- ============ NAV ============ -->
+<nav class="piedad-nav">
+    <div class="piedad-nav-inner">
+        <a class="piedad-brand" href="index.html">
+            <strong>Promesas de la Piedad</strong>
+            <small>Agrupación de Portapasos · Cartagena</small>
+        </a>
+        <div class="piedad-links">
+            <a href="index.html">Inicio</a><a href="historia.html">Historia</a>
+            <a href="lunessanto.html">Procesiones</a><a href="actos.html">Actos</a>
+            <a href="trono.html">Trono</a><a href="multimedia.html">Multimedia</a><a href="contacto.html">Contacto</a>
+        </div>
+    </div>
+</nav>
+
+<main>
+
+    <!-- ============ CABECERA ============ -->
+    <section class="private-hero">
+        <div class="private-shell">
+            <div class="private-eyebrow"><span>Área de hermanos</span><span>Distribución · Lunes Santo</span></div>
+            <div class="private-title-row">
+                <div>
+                    <span class="private-kicker">CONSULTA PERSONAL</span>
+                    <h1>Tu lugar<br>en el trono</h1>
+                </div>
+                <p>Introduce tu DNI para localizar el puesto que tienes asignado como portapasos de la Santísima Virgen de la Piedad.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ BUSCADOR ============ -->
+    <section class="consulta-wrap">
+        <div class="private-shell">
+            <div class="consulta-grid">
+                <div class="consulta-copy">
+                    <span class="private-kicker">01 · LOCALIZA TU PUESTO</span>
+                    <h2>Introduce<br>tu DNI</h2>
+                    <p>La consulta mostrará únicamente la posición asociada al identificador introducido.</p>
+                </div>
+                <div class="consulta-form">
+                    <label for="dni-input">DNI del hermano portapasos</label>
+                    <div class="consulta-line">
+                        <input type="text" id="dni-input" placeholder="12345678A" autocomplete="off" maxlength="15">
+                        <button id="buscar-btn">LOCALIZAR PUESTO</button>
+                    </div>
+                    <p id="mensaje" class="consulta-mensaje"></p>
+                    <p class="privacy-note">Consulta individual · Introduce el DNI sin espacios.</p>
+                </div>
+            </div>
+
+            <div class="trono-heading">
+                <div><span class="private-kicker">02 · DISTRIBUCIÓN</span><h2>Plano del trono</h2></div>
+                <p>Vista superior · 8 varas · 2 costados · cajón</p>
+            </div>
+
+            <div class="trono-stage">
+                <div class="bg-surface-container-lowest border border-outline-variant shadow-lg overflow-hidden">
+
+                    <!-- ============ VISUALIZACIÓN ============ -->
+                    <div class="trono-scroll">
+                        <div class="trono-inner">
+
+                            <!-- COSTADO SUPERIOR -->
+                            <div class="costado costado-sup">
+                                <div class="slot slot-costado" data-hash="" data-zona="Costado Superior" data-pos="1"  title="Costado Superior · 1">1</div>
+                                <div class="slot slot-costado" data-hash="" data-zona="Costado Superior" data-pos="2"  title="Costado Superior · 2">2</div>
+                                <div class="slot slot-costado" data-hash="" data-zona="Costado Superior" data-pos="3"  title="Costado Superior · 3">3</div>
+                                <div class="slot slot-costado" data-hash="" data-zona="Costado Superior" data-pos="4"  title="Costado Superior · 4">4</div>
+                                <div class="slot slot-costado" data-hash="" data-zona="Costado Superior" data-pos="5"  title="Costado Superior · 5">5</div>
+                                <div class="slot slot-costado" data-hash="" data-zona="Costado Superior" data-pos="6"  title="Costado Superior · 6">6</div>
+                                <div class="slot slot-costado" data-hash="" data-zona="Costado Superior" data-pos="7"  title="Costado Superior · 7">7</div>
+                                <div class="slot slot-costado" data-hash="" data-zona="Costado Superior" data-pos="8"  title="Costado Superior · 8">8</div>
+                                <div class="slot slot-costado" data-hash="" data-zona="Costado Superior" data-pos="9"  title="Costado Superior · 9">9</div>
+                                <div class="slot slot-costado" data-hash="" data-zona="Costado Superior" data-pos="10" title="Costado Superior · 10">10</div>
+                                <div class="slot slot-costado" data-hash="" data-zona="Costado Superior" data-pos="11" title="Costado Superior · 11">11</div>
+                                <div class="slot slot-costado" data-hash="" data-zona="Costado Superior" data-pos="12" title="Costado Superior · 12">12</div>
+                                <div class="slot slot-costado" data-hash="" data-zona="Costado Superior" data-pos="13" title="Costado Superior · 13">13</div>
+                                <div class="slot slot-costado" data-hash="" data-zona="Costado Superior" data-pos="14" title="Costado Superior · 14">14</div>
+                                <div class="slot slot-costado" data-hash="" data-zona="Costado Superior" data-pos="15" title="Costado Superior · 15">15</div>
+                            </div>
+
+                            <!-- CUERPO -->
+                            <div class="cuerpo">
+
+                                <!-- COLUMNA IZQUIERDA (Varas 5-8) -->
+                                <div class="col-varas col-varas-izq">
+
+                                    <div class="linea-vara">
+                                        <span class="vara-tag">Vara 5</span>
+                                        <div class="slot slot-vara" data-hash="" data-zona="Vara 5" data-pos="1"  title="Vara 5 · 1">1</div>
+                                        <div class="slot slot-vara" data-hash="" data-zona="Vara 5" data-pos="2"  title="Vara 5 · 2">2</div>
+                                        <div class="slot slot-vara" data-hash="" data-zona="Vara 5" data-pos="3"  title="Vara 5 · 3">3</div>
+                                        <div class="slot slot-vara" data-hash="" data-zona="Vara 5" data-pos="4"  title="Vara 5 · 4">4</div>
+                                        <div class="slot slot-vara" data-hash="" data-zona="Vara 5" data-pos="5"  title="Vara 5 · 5">5</div>
+                                        <div class="slot slot-vara" data-hash="" data-zona="Vara 5" data-pos="6"  title="Vara 5 · 6">6</div>
+                                        <div class="slot slot-vara" data-hash="" data-zona="Vara 5" data-pos="7"  title="Vara 5 · 7">7</div>
+                                        <div class="slot slot-vara" data-hash="" data-zona="Vara 5" data-pos="8"  title="Vara 5 · 8">8</div>
+                                        <div class="slot slot-vara" data-hash="" data-zona="Vara 5" data-pos="9"  title="Vara 5 · 9">9</div>
+                                        <div class="slot slot-vara" data-hash="" data-zona="Vara 5" data-pos="10" title="Vara 5 · 10">10</div>
+                                    </div>
+
+                                    <div class="linea-vara">
+                                        <span class="vara-tag">Vara 6</span>
+                                        <div class="slot slot-vara" data-hash="" data-zona="Vara 6" data-pos="1"  title="Vara 6 · 1">1</div>
+                                        <div class="slot slot-vara" data-hash="" data-zona="Vara 6" data-pos="2"  title="Vara 6 · 2">2</div>
+                                        <div class="slot slot-vara" data-hash="" data-zona="Vara 6" data-pos="3"  title="Vara 6 · 3">3</div>
+                                        <div class="slot slot-vara" data-hash="" data-zona="Vara 6" data-pos="4"  title="Vara 6 · 4">4</div>
+                                        <div class="slot slot-vara" data-hash="" data-zona="Vara 6" data-pos="5"  title="Vara 6 · 5">5</div>
+                                        <div class="slot slot-vara" data-hash="" data-zona="Vara 6" data-pos="6"  title="Vara 6 · 6">6</div>
+                                        <div class="slot slot-vara" data-hash="" data-zona="Vara 6" data-pos="7"  title="Vara 6 · 7">7</div>
+                                        <div class="slot slot-vara" data-hash="" data-zona="Vara 6" data-pos="8"  title="Vara 6 · 8">8</div>
+                                        <div class="slot slot-vara" data-hash="" data-zona="Vara 6" data-pos="9"  title="Vara 6 · 9">9</div>
+                                        <div class="slot slot-vara" data-hash="" data-zona="Vara 6" data-pos="10" title="Vara 6 · 10">10</div>
+                                    </div>
+
+                                    <div class="linea-vara">
+                                        <span class="vara-tag">Vara 7</span>
+                                        <div class="slot slot-vara" data-hash="" data-zona="Vara 7" data-pos="1"  title="Vara 7 · 1">1</div>
+                                        <div class="slot slot-vara" data-hash="" data-zona="Vara 7" data-pos="2"  title="Vara 7 · 2">2</div>
+                                        <div class="slot slot-vara" data-hash="" data-zona="Vara 7" data-pos="3"  title="Vara 7 · 3">3</div>
+                                        <div class="slot slot-vara" data-hash="" data-zona="Vara 7" data-pos="4"  title="Vara 7 · 4">4</div>
+                                        <div class="slot slot-vara" data-hash="" data-zona="Vara 7" data-pos="5"  title="Vara 7 · 5">5</div>
+                                        <div class="slot slot-vara" data-hash="" data-zona="Vara 7" data-pos="6"  title="Vara 7 · 6">6</div>
+                                        <div class="slot slot-vara" data-hash="" data-zona="Vara 7" data-pos="7"  title="Vara 7 · 7">7</div>
+                                        <div class="slot slot-vara" data-hash="" data-zona="Vara 7" data-pos="8"  title="Vara 7 · 8">8</div>
+                                        <div class="slot slot-vara" data-hash="" data-zona="Vara 7" data-pos="9"  title="Vara 7 · 9">9</div>
+                                        <div class="slot slot-vara" data-hash="" data-zona="Vara 7" data-pos="10" title="Vara 7 · 10">10</div>
+                                    </div>
+
+                                    <div class="linea-vara">
+                                        <span class="vara-tag">Vara 8</span>
+                                        <div class="slot slot-vara" data-hash="" data-zona="Vara 8" data-pos="1"  title="Vara 8 · 1">1</div>
+                                        <div class="slot slot-vara" data-hash="" data-zona="Vara 8" data-pos="2"  title="Vara 8 · 2">2</div>
+                                        <div class="slot slot-vara" data-hash="" data-zona="Vara 8" data-pos="3"  title="Vara 8 · 3">3</div>
+                                        <div class="slot slot-vara" data-hash="" data-zona="Vara 8" data-pos="4"  title="Vara 8 · 4">4</div>
+                                        <div class="slot slot-vara" data-hash="" data-zona="Vara 8" data-pos="5"  title="Vara 8 · 5">5</div>
+                                        <div class="slot slot-vara" data-hash="" data-zona="Vara 8" data-pos="6"  title="Vara 8 · 6">6</div>
+                                        <div class="slot slot-vara" data-hash="" data-zona="Vara 8" data-pos="7"  title="Vara 8 · 7">7</div>
+                                        <div class="slot slot-vara" data-hash="" data-zona="Vara 8" data-pos="8"  title="Vara 8 · 8">8</div>
+                                        <div class="slot slot-vara" data-hash="" data-zona="Vara 8" data-pos="9"  title="Vara 8 · 9">9</div>
+                                        <div class="slot slot-vara" data-hash="" data-zona="Vara 8" data-pos="10" title="Vara 8 · 10">10</div>
+                                    </div>
+
+                                </div>
+
+                                <!-- COLUMNA CENTRAL · CAJÓN -->
+                                <div class="col-cajon">
+                                    <div class="cajon-titulo">CAJÓN</div>
+
+                                    <div class="cajon-linea">
+                                        <div class="slot slot-cajon" data-hash="" data-zona="Cajón · Línea 1 (V5-V1)" data-pos="1" title="Cajón L1 · 1">1</div>
+                                        <div class="slot slot-cajon" data-hash="" data-zona="Cajón · Línea 1 (V5-V1)" data-pos="2" title="Cajón L1 · 2">2</div>
+                                        <div class="slot slot-cajon" data-hash="" data-zona="Cajón · Línea 1 (V5-V1)" data-pos="3" title="Cajón L1 · 3">3</div>
+                                        <div class="slot slot-cajon" data-hash="" data-zona="Cajón · Línea 1 (V5-V1)" data-pos="4" title="Cajón L1 · 4">4</div>
+                                        <div class="slot slot-cajon" data-hash="" data-zona="Cajón · Línea 1 (V5-V1)" data-pos="5" title="Cajón L1 · 5">5</div>
+                                        <div class="slot slot-cajon" data-hash="" data-zona="Cajón · Línea 1 (V5-V1)" data-pos="6" title="Cajón L1 · 6">6</div>
+                                        <div class="slot slot-cajon" data-hash="" data-zona="Cajón · Línea 1 (V5-V1)" data-pos="7" title="Cajón L1 · 7">7</div>
+                                    </div>
+
+                                    <div class="cajon-linea">
+                                        <div class="slot slot-cajon" data-hash="" data-zona="Cajón · Línea 2 (V6-V2)" data-pos="1" title="Cajón L2 · 1">1</div>
+                                        <div class="slot slot-cajon" data-hash="" data-zona="Cajón · Línea 2 (V6-V2)" data-pos="2" title="Cajón L2 · 2">2</div>
+                                        <div class="slot slot-cajon" data-hash="" data-zona="Cajón · Línea 2 (V6-V2)" data-pos="3" title="Cajón L2 · 3">3</div>
+                                        <div class="slot slot-cajon" data-hash="" data-zona="Cajón · Línea 2 (V6-V2)" data-pos="4" title="Cajón L2 · 4">4</div>
+                                        <div class="slot slot-cajon" data-hash="" data-zona="Cajón · Línea 2 (V6-V2)" data-pos="5" title="Cajón L2 · 5">5</div>
+                                        <div class="slot slot-cajon" data-hash="" data-zona="Cajón · Línea 2 (V6-V2)" data-pos="6" title="Cajón L2 · 6">6</div>
+                                        <div class="slot slot-cajon" data-hash="" data-zona="Cajón · Línea 2 (V6-V2)" data-pos="7" title="Cajón L2 · 7">7</div>
+                                    </div>
+
+                                    <div class="cajon-linea">
+                                        <div class="slot slot-cajon" data-hash="" data-zona="Cajón · Línea 3 (V7-V3)" data-pos="1" title="Cajón L3 · 1">1</div>
+                                        <div class="slot slot-cajon" data-hash="" data-zona="Cajón · Línea 3 (V7-V3)" data-pos="2" title="Cajón L3 · 2">2</div>
+                                        <div class="slot slot-cajon" data-hash="" data-zona="Cajón · Línea 3 (V7-V3)" data-pos="3" title="Cajón L3 · 3">3</div>
+                                        <div class="slot slot-cajon" data-hash="" data-zona="Cajón · Línea 3 (V7-V3)" data-pos="4" title="Cajón L3 · 4">4</div>
+                                        <div class="slot slot-cajon" data-hash="" data-zona="Cajón · Línea 3 (V7-V3)" data-pos="5" title="Cajón L3 · 5">5</div>
+                                        <div class="slot slot-cajon" data-hash="" data-zona="Cajón · Línea 3 (V7-V3)" data-pos="6" title="Cajón L3 · 6">6</div>
+                                        <div class="slot slot-cajon" data-hash="" data-zona="Cajón · Línea 3 (V7-V3)" data-pos="7" title="Cajón L3 · 7">7</div>
+                                    </div>
+
+                                    <div class="cajon-linea">
+                                        <div class="slot slot-cajon" data-hash="" data-zona="Cajón · Línea 4 (V8-V4)" data-pos="1" title="Cajón L4 · 1">1</div>
+                                        <div class="slot slot-cajon" data-hash="" data-zona="Cajón · Línea 4 (V8-V4)" data-pos="2" title="Cajón L4 · 2">2</div>
+                                        <div class="slot slot-cajon" data-hash="" data-zona="Cajón · Línea 4 (V8-V4)" data-pos="3" title="Cajón L4 · 3">3</div>
+                                        <div class="slot slot-cajon" data-hash="" data-zona="Cajón · Línea 4 (V8-V4)" data-pos="4" title="Cajón L4 · 4">4</div>
+                                        <div class="slot slot-cajon" data-hash="" data-zona="Cajón · Línea 4 (V8-V4)" data-pos="5" title="Cajón L4 · 5">5</div>
+                                        <div class="slot slot-cajon" data-hash="" data-zona="Cajón · Línea 4 (V8-V4)" data-pos="6" title="Cajón L4 · 6">6</div>
+                                        <div class="slot slot-cajon" data-hash="" data-zona="Cajón · Línea 4 (V8-V4)" data-pos="7" title="Cajón L4 · 7">7</div>
+                                    </div>
+
+                                </div>
+
+                                <!-- COLUMNA DERECHA (Varas 1-4) -->
+                                <div class="col-varas col-varas-der">
+
+                                    <div class="linea-vara">
+                                        <div class="slot slot-vara" data-hash="" data-zona="Vara 1" data-pos="1"  title="Vara 1 · 1">1</div>
+                                        <div class="slot slot-vara" data-hash="" data-zona="Vara 1" data-pos="2"  title="Vara 1 · 2">2</div>
+                                        <div class="slot slot-vara" data-hash="" data-zona="Vara 1" data-pos="3"  title="Vara 1 · 3">3</div>
+                                        <div class="slot slot-vara" data-hash="" data-zona="Vara 1" data-pos="4"  title="Vara 1 · 4">4</div>
+                                        <div class="slot slot-vara" data-hash="" data-zona="Vara 1" data-pos="5"  title="Vara 1 · 5">5</div>
+                                        <div class="slot slot-vara" data-hash="" data-zona="Vara 1" data-pos="6"  title="Vara 1 · 6">6</div>
+                                        <div class="slot slot-vara" data-hash="" data-zona="Vara 1" data-pos="7"  title="Vara 1 · 7">7</div>
+                                        <div class="slot slot-vara" data-hash="" data-zona="Vara 1" data-pos="8"  title="Vara 1 · 8">8</div>
+                                        <div class="slot slot-vara" data-hash="" data-zona="Vara 1" data-pos="9"  title="Vara 1 · 9">9</div>
+                                        <div class="slot slot-vara" data-hash="" data-zona="Vara 1" data-pos="10" title="Vara 1 · 10">10</div>
+                                        <span class="vara-tag">Vara 1</span>
+                                    </div>
+
+                                    <div class="linea-vara">
+                                        <div class="slot slot-vara" data-hash="" data-zona="Vara 2" data-pos="1"  title="Vara 2 · 1">1</div>
+                                        <div class="slot slot-vara" data-hash="" data-zona="Vara 2" data-pos="2"  title="Vara 2 · 2">2</div>
+                                        <div class="slot slot-vara" data-hash="" data-zona="Vara 2" data-pos="3"  title="Vara 2 · 3">3</div>
+                                        <div class="slot slot-vara" data-hash="" data-zona="Vara 2" data-pos="4"  title="Vara 2 · 4">4</div>
+                                        <div class="slot slot-vara" data-hash="" data-zona="Vara 2" data-pos="5"  title="Vara 2 · 5">5</div>
+                                        <div class="slot slot-vara" data-hash="" data-zona="Vara 2" data-pos="6"  title="Vara 2 · 6">6</div>
+                                        <div class="slot slot-vara" data-hash="" data-zona="Vara 2" data-pos="7"  title="Vara 2 · 7">7</div>
+                                        <div class="slot slot-vara" data-hash="" data-zona="Vara 2" data-pos="8"  title="Vara 2 · 8">8</div>
+                                        <div class="slot slot-vara" data-hash="" data-zona="Vara 2" data-pos="9"  title="Vara 2 · 9">9</div>
+                                        <div class="slot slot-vara" data-hash="" data-zona="Vara 2" data-pos="10" title="Vara 2 · 10">10</div>
+                                        <span class="vara-tag">Vara 2</span>
+                                    </div>
+
+                                    <div class="linea-vara">
+                                        <div class="slot slot-vara" data-hash="" data-zona="Vara 3" data-pos="1"  title="Vara 3 · 1">1</div>
+                                        <div class="slot slot-vara" data-hash="" data-zona="Vara 3" data-pos="2"  title="Vara 3 · 2">2</div>
+                                        <div class="slot slot-vara" data-hash="" data-zona="Vara 3" data-pos="3"  title="Vara 3 · 3">3</div>
+                                        <div class="slot slot-vara" data-hash="" data-zona="Vara 3" data-pos="4"  title="Vara 3 · 4">4</div>
+                                        <div class="slot slot-vara" data-hash="" data-zona="Vara 3" data-pos="5"  title="Vara 3 · 5">5</div>
+                                        <div class="slot slot-vara" data-hash="" data-zona="Vara 3" data-pos="6"  title="Vara 3 · 6">6</div>
+                                        <div class="slot slot-vara" data-hash="" data-zona="Vara 3" data-pos="7"  title="Vara 3 · 7">7</div>
+                                        <div class="slot slot-vara" data-hash="" data-zona="Vara 3" data-pos="8"  title="Vara 3 · 8">8</div>
+                                        <div class="slot slot-vara" data-hash="" data-zona="Vara 3" data-pos="9"  title="Vara 3 · 9">9</div>
+                                        <div class="slot slot-vara" data-hash="" data-zona="Vara 3" data-pos="10" title="Vara 3 · 10">10</div>
+                                        <span class="vara-tag">Vara 3</span>
+                                    </div>
+
+                                    <div class="linea-vara">
+                                        <div class="slot slot-vara" data-hash="" data-zona="Vara 4" data-pos="1"  title="Vara 4 · 1">1</div>
+                                        <div class="slot slot-vara" data-hash="" data-zona="Vara 4" data-pos="2"  title="Vara 4 · 2">2</div>
+                                        <div class="slot slot-vara" data-hash="" data-zona="Vara 4" data-pos="3"  title="Vara 4 · 3">3</div>
+                                        <div class="slot slot-vara" data-hash="" data-zona="Vara 4" data-pos="4"  title="Vara 4 · 4">4</div>
+                                        <div class="slot slot-vara" data-hash="" data-zona="Vara 4" data-pos="5"  title="Vara 4 · 5">5</div>
+                                        <div class="slot slot-vara" data-hash="" data-zona="Vara 4" data-pos="6"  title="Vara 4 · 6">6</div>
+                                        <div class="slot slot-vara" data-hash="" data-zona="Vara 4" data-pos="7"  title="Vara 4 · 7">7</div>
+                                        <div class="slot slot-vara" data-hash="" data-zona="Vara 4" data-pos="8"  title="Vara 4 · 8">8</div>
+                                        <div class="slot slot-vara" data-hash="" data-zona="Vara 4" data-pos="9"  title="Vara 4 · 9">9</div>
+                                        <div class="slot slot-vara" data-hash="" data-zona="Vara 4" data-pos="10" title="Vara 4 · 10">10</div>
+                                        <span class="vara-tag">Vara 4</span>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <!-- COSTADO INFERIOR -->
+                            <div class="costado costado-inf">
+                                <div class="slot slot-costado" data-hash="" data-zona="Costado Inferior" data-pos="1"  title="Costado Inferior · 1">1</div>
+                                <div class="slot slot-costado" data-hash="" data-zona="Costado Inferior" data-pos="2"  title="Costado Inferior · 2">2</div>
+                                <div class="slot slot-costado" data-hash="" data-zona="Costado Inferior" data-pos="3"  title="Costado Inferior · 3">3</div>
+                                <div class="slot slot-costado" data-hash="" data-zona="Costado Inferior" data-pos="4"  title="Costado Inferior · 4">4</div>
+                                <div class="slot slot-costado" data-hash="" data-zona="Costado Inferior" data-pos="5"  title="Costado Inferior · 5">5</div>
+                                <div class="slot slot-costado" data-hash="" data-zona="Costado Inferior" data-pos="6"  title="Costado Inferior · 6">6</div>
+                                <div class="slot slot-costado" data-hash="" data-zona="Costado Inferior" data-pos="7"  title="Costado Inferior · 7">7</div>
+                                <div class="slot slot-costado" data-hash="" data-zona="Costado Inferior" data-pos="8"  title="Costado Inferior · 8">8</div>
+                                <div class="slot slot-costado" data-hash="" data-zona="Costado Inferior" data-pos="9"  title="Costado Inferior · 9">9</div>
+                                <div class="slot slot-costado" data-hash="" data-zona="Costado Inferior" data-pos="10" title="Costado Inferior · 10">10</div>
+                                <div class="slot slot-costado" data-hash="" data-zona="Costado Inferior" data-pos="11" title="Costado Inferior · 11">11</div>
+                                <div class="slot slot-costado" data-hash="" data-zona="Costado Inferior" data-pos="12" title="Costado Inferior · 12">12</div>
+                                <div class="slot slot-costado" data-hash="" data-zona="Costado Inferior" data-pos="13" title="Costado Inferior · 13">13</div>
+                                <div class="slot slot-costado" data-hash="" data-zona="Costado Inferior" data-pos="14" title="Costado Inferior · 14">14</div>
+                                <div class="slot slot-costado" data-hash="" data-zona="Costado Inferior" data-pos="15" title="Costado Inferior · 15">15</div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Leyenda -->
+                    <div class="border-t border-outline-variant bg-surface-container-lowest px-6 py-4 flex flex-wrap justify-center gap-x-8 gap-y-2 text-on-surface-variant font-body-md text-[13px]">
+                        <div class="flex items-center gap-2">
+                            <span class="w-4 h-4 rounded-full" style="background:#fecaca;border:2px solid #b91c1c;"></span>
+                            <span>Costado (15)</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-4 h-4 rounded" style="background:#e0f2fe;border:2px solid #0284c7;"></span>
+                            <span>Vara exterior (10)</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-4 h-4 rounded" style="background:#fde2e2;border:2px solid #b91c1c;"></span>
+                            <span>Cajón (7 por línea)</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-4 h-4 rounded" style="background:#006398;"></span>
+                            <span class="font-bold text-secondary">Tu puesto</span>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="text-center text-on-surface-variant font-body-md text-body-md mt-6 opacity-70">
+                    <span class="material-symbols-outlined text-sm align-middle">info</span>
+                    El <strong>costado</strong> porta directamente el cajón y tiene la misma anchura que este. Las <strong>varas</strong> se extienden hacia el exterior.
+                </p>
+                <p class="text-center text-on-surface-variant font-body-md text-body-md mt-2 opacity-70">
+                    Los identificadores publicados en esta página se almacenan como huellas SHA-256.
+                </p>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+    <div class="site-footer-inner">
+        <div>
+            <strong>Promesas de la Piedad</strong>
+            <p>Agrupación de Portapasos · Cofradía Marraja · Cartagena</p>
+        </div>
+        <p id="logo-secreto">© Agrupación de Portapasos Promesas de la Santísima Virgen de la Piedad</p>
+    </div>
+</footer>
+
+<!-- ============================================
+     DATOS DEL TRONO (hashes de DNI)
+     ============================================ -->
+<script id="datos-trono" type="application/json">
+    {
+        "C_SUP_1": "", "C_SUP_2": "", "C_SUP_3": "", "C_SUP_4": "", "C_SUP_5": "",
+        "C_SUP_6": "", "C_SUP_7": "", "C_SUP_8": "", "C_SUP_9": "", "C_SUP_10": "",
+        "C_SUP_11": "", "C_SUP_12": "", "C_SUP_13": "", "C_SUP_14": "", "C_SUP_15": "",
+
+        "V1_1": "", "V1_2": "", "V1_3": "", "V1_4": "", "V1_5": "", "V1_6": "", "V1_7": "", "V1_8": "", "V1_9": "", "V1_10": "",
+        "V2_1": "", "V2_2": "", "V2_3": "", "V2_4": "", "V2_5": "", "V2_6": "", "V2_7": "", "V2_8": "", "V2_9": "", "V2_10": "",
+        "V3_1": "", "V3_2": "", "V3_3": "", "V3_4": "", "V3_5": "", "V3_6": "", "V3_7": "", "V3_8": "", "V3_9": "", "V3_10": "",
+        "V4_1": "", "V4_2": "", "V4_3": "", "V4_4": "", "V4_5": "", "V4_6": "", "V4_7": "", "V4_8": "", "V4_9": "", "V4_10": "",
+
+        "V5_1": "", "V5_2": "", "V5_3": "", "V5_4": "", "V5_5": "", "V5_6": "", "V5_7": "", "V5_8": "", "V5_9": "", "V5_10": "",
+        "V6_1": "", "V6_2": "", "V6_3": "", "V6_4": "", "V6_5": "", "V6_6": "", "V6_7": "", "V6_8": "", "V6_9": "", "V6_10": "",
+        "V7_1": "", "V7_2": "", "V7_3": "", "V7_4": "", "V7_5": "", "V7_6": "", "V7_7": "", "V7_8": "", "V7_9": "", "V7_10": "",
+        "V8_1": "", "V8_2": "", "V8_3": "", "V8_4": "", "V8_5": "", "V8_6": "", "V8_7": "", "V8_8": "", "V8_9": "", "V8_10": "",
+
+        "CAJON_L1_1": "", "CAJON_L1_2": "", "CAJON_L1_3": "", "CAJON_L1_4": "", "CAJON_L1_5": "", "CAJON_L1_6": "", "CAJON_L1_7": "",
+        "CAJON_L2_1": "", "CAJON_L2_2": "", "CAJON_L2_3": "", "CAJON_L2_4": "", "CAJON_L2_5": "", "CAJON_L2_6": "", "CAJON_L2_7": "",
+        "CAJON_L3_1": "", "CAJON_L3_2": "", "CAJON_L3_3": "", "CAJON_L3_4": "", "CAJON_L3_5": "", "CAJON_L3_6": "", "CAJON_L3_7": "",
+        "CAJON_L4_1": "", "CAJON_L4_2": "", "CAJON_L4_3": "", "CAJON_L4_4": "", "CAJON_L4_5": "", "CAJON_L4_6": "", "CAJON_L4_7": "",
+
+        "C_INF_1": "", "C_INF_2": "", "C_INF_3": "", "C_INF_4": "", "C_INF_5": "",
+        "C_INF_6": "", "C_INF_7": "", "C_INF_8": "", "C_INF_9": "", "C_INF_10": "",
+        "C_INF_11": "", "C_INF_12": "", "C_INF_13": "", "C_INF_14": "", "C_INF_15": ""
+    }
+</script>
+
+<!-- ============ PANEL ADMIN ============ -->
+<div id="admin-panel" class="admin-panel">
+    <h3>
+        🔐 Modo admin
+        <button class="close-admin" onclick="cerrarAdmin()" title="Cerrar">×</button>
+    </h3>
+
+    <div class="instrucciones">
+        <strong>PASOS:</strong><br>
+        1. Click en cada puesto del trono.<br>
+        2. Escribe el DNI del hermano.<br>
+        3. Cuando termines, pulsa <strong>Generar JSON</strong>.<br>
+        4. Copia el texto y pégalo dentro del bloque <code>&lt;script id="datos-trono"&gt;</code> del HTML.<br>
+        5. Guarda y vuelve a subir el HTML.
+    </div>
+
+    <div class="contador">
+        <div class="num" id="admin-count">0</div>
+        <div class="label">PUESTOS ASIGNADOS</div>
+    </div>
+
+    <button class="admin-btn btn-verde" onclick="generarJSON()">📋 GENERAR JSON</button>
+    <button class="admin-btn btn-gris" onclick="verLista()">👁 VER LISTA</button>
+    <button class="admin-btn btn-rojo" onclick="limpiarTodo()">🗑 BORRAR TODO</button>
+
+    <p style="font-size:10px; color:#c8c6c6; margin-top:12px; text-align:center; opacity:0.7;">
+        Los DNIs se guardan solo en este navegador hasta que los pegues en el HTML.
+    </p>
+</div>
+
+<!-- ============ MODAL DE INPUT ============ -->
+<div id="modal-input" class="modal-overlay">
+    <div class="modal-box">
+        <h3 id="modal-titulo">Asignar DNI</h3>
+        <p class="modal-info" id="modal-subtitulo"></p>
+        <input type="text" id="modal-dni" placeholder="12345678A" autocomplete="off" maxlength="15">
+        <div class="modal-botones">
+            <button class="btn-secundario" onclick="cerrarModalInput()">Cancelar</button>
+            <button class="btn-peligro" onclick="borrarPuestoActual()">Borrar</button>
+            <button class="btn-primario" onclick="guardarPuestoActual()">Guardar</button>
+        </div>
+    </div>
+</div>
+
+<!-- ============ MODAL DE MENSAJES ============ -->
+<div id="modal-mensaje" class="modal-overlay">
+    <div class="modal-box">
+        <h3 id="modal-msg-titulo">Aviso</h3>
+        <p class="modal-info" id="modal-msg-texto"></p>
+        <div class="modal-botones">
+            <button class="btn-primario" onclick="cerrarModalMensaje()">Aceptar</button>
+        </div>
+    </div>
+</div>
+
+<!-- ============ MODAL DE JSON ============ -->
+<div id="modal-json" class="modal-overlay">
+    <div class="modal-box" style="max-width:640px;">
+        <h3>JSON generado</h3>
+        <p class="modal-info">
+            Copia todo el texto y pégalo dentro del bloque &lt;script id="datos-trono"&gt; del HTML, sustituyendo el contenido anterior. Luego guarda y sube el HTML.
+        </p>
+        <textarea id="modal-json-texto" readonly></textarea>
+        <div class="modal-botones">
+            <button class="btn-secundario" onclick="cerrarModalJSON()">Cerrar</button>
+            <button class="btn-primario" id="btn-copiar-json" onclick="copiarJSON()">📋 Copiar todo</button>
+        </div>
+    </div>
+</div>
+
+<!-- JS propio de Trono -->
+<script src="js/trono.js"></script>
+
+</body>
+</html>
